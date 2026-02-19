@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: #222;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+/* SECTIONS */
+section {
+  padding: 40px;
+  min-height: 100vh;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+/* HOME */
+#home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: #f4f4f4;
+}
+
+/* ABOUT */
+#about {
+  background: #fff;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.skill {
+  padding: 10px;
+  border: 1px solid #000;
+}
+
+/* PROJECTS (GRID) */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.project {
+  border: 1px solid #000;
+  padding: 15px;
+}
+
+/* CONTACT */
+form {
+  max-width: 400px;
+}
+
+input, textarea, button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div><a href="#home">MyPortfolio</a></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h1>Hello, I'm Naina</h1>
+  <p>Aspiring Web Developer</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I am a beginner web developer learning HTML, CSS, and JavaScript.
+    I enjoy creating simple and responsive websites.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Flexbox</div>
+    <div class="skill">Grid</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <h3>Currency Converter</h3>
+      <p>Multi-currency converter using Fetch API.</p>
+    </div>
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>Responsive personal portfolio.</p>
+    </div>
+    <div class="project">
+      <h3>Calculator</h3>
+      <p>Simple calculator using JavaScript.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form onsubmit="sendMessage(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p id="msg"></p>
+</section>
+
+<script>
+function sendMessage(e) {
+  e.preventDefault();
+  document.getElementById("msg").innerText =
+    "Message sent successfully!";
+}
+</script>
+
+</body>
+</html>
